@@ -1,1 +1,298 @@
+<h1>Budget Pikalytics</h1>
+<p1>Usage percentage and win rate are pulled from showdown</p1>
+<title>Budget Pikalytics</title>
+<head>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fcfcfc;
+            color: #333;
+            padding: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 50%;
+        }
+        td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        tr:nth-child(even) {
+            background-color: #dddddd;
+        }
+        .table-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+        }
+        .daTables {
+            border-collapse: collapse;
+            width: max-content;
+            white-space: nowrap;
+        }
+        #rankTable {
+            border-collapse: collapse;
+            width: max-content;
+            white-space: nowrap;
+        }
+        .stat-bars {
+            width: 100%;
+            max-width: 500px;
+        }
 
+        .stat-row {
+            display: grid;
+            grid-template-columns: 70px 35px minmax(100px, 1fr) 40px 40px;
+            align-items: center;
+            gap: 10px;
+            min-height: 28px;
+        }
+
+        .stat-label {
+            color: #737373;
+            font-size: 0.85rem;
+        }
+
+        .stat-value {
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .stat-range {
+            color: #737373;
+            font-size: 0.72rem;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .stat-range-header {
+            min-height: 22px;
+            color: #737373;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .stat-range-header span:nth-child(n + 4) {
+            text-align: right;
+        }
+
+        .stat-total {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px solid #dddddd;
+        }
+
+        .stat-total .stat-label {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .bar-background {
+            width: 100%;
+            height: 12px;
+            overflow: hidden;
+            border-radius: 4px;
+            background-color: #eeeeee;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: inherit;
+            transition: width 0.5s ease-in-out;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .stat-row {
+                grid-template-columns: 62px 32px minmax(40px, 1fr) 36px 36px;
+                gap: 8px;
+            }
+
+            .stat-range {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <form id="grabby" onSubmit="handleFormSubmit(event)" style="width: 100%; max-width: 1000px;">
+            <input type="text" id="userInput" name="userInput" placeholder="pokemon" style="width: 35%">
+            <button id="clearButton" type="reset">Clear</button>
+            <button id="rankButton" type="reset">Showdown Rankings</button>
+        </form>
+    </div>
+    <div class="bigDiv">
+        <div>
+            <div class="table-container" id="table-container">
+                <h2 id="nameHeader" class="daTables"></h2>
+                <header id="rankHeader" class="daTables"></header>
+                <header id="winrateHeader" class="daTables"></header>
+                <h2 id="abilitiesHeader" class="daTables">Abilities</h2>
+                <header id="abilities" class="daTables"></header>
+                <h2 id="statHeader" class="daTables">Base stats</h2>
+                <div id="statBars" class="stat-bars" aria-label="Pokémon base stats"></div>
+                <h2 id="moveHeader" class="daTables">Moves</h2>
+                <table id="moveTable" class="daTables">
+                    <thead><tr><!--Header row-->
+                        <th>Name</th>
+                        <th>Use %</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    </tbody>
+                </table>
+                <h2 id="itemHeader" class="daTables">Items</h2>
+                <table id="itemTable" class="daTables">
+                    <thead><tr><!--Header row-->
+                        <th>Name</th>
+                        <th>Use %</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    </tbody>
+                </table>
+                <h2 id="teammateHeader" class="daTables">Teammates</h2>
+                <table id="teammateTable" class="daTables">
+                    <thead><tr><!--Header row-->
+                        <th>Name</th>
+                        <th>Rank</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                    </tbody>
+                </table>
+                <h2 id="natureHeader" class="daTables">Natures</h2>
+                <table id="natureTable" class="daTables">
+                    <thead><tr><!--Header row-->
+                        <th>Nature</th>
+                        <th>Raise</th>
+                        <th>Lower</th>
+                        <th>Use %</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+                <h2 id="evHeader" class="daTables">EV Spreads</h2>
+                <table id="evTable" class="daTables">
+                    <thead><tr><!--Header row-->
+                        <th>Use %</th>
+                        <th>Hp</th>
+                        <th>Atk</th>
+                        <th>Def</th>
+                        <th>Sp. Atk</th>
+                        <th>Sp. Def</th>
+                        <th>Spd</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="overallRankings">
+            <table id="rankTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Usage</th>
+                        <th>Win Rate</th>
+                        <th>Ingame Rank</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+<script>
+    try{
+    const clearButton = document.getElementById("clearButton");
+    const rankButton = document.getElementById("rankButton");
+    const showdownTable = document.getElementById('rankTable')
+    clearButton.addEventListener("click",() => {
+        document.querySelectorAll('.daTables').forEach(element =>{
+            element.style.display = 'none';
+        })
+        const statBars = document.getElementById("statBars");
+        statBars.style.display = "none";
+        showdownTable.style.display = "none";
+    })
+    rankButton.addEventListener("click",() => {
+        document.querySelectorAll('.daTables').forEach(element =>{
+            element.style.display = 'none';
+        })
+        const statBars = document.getElementById("statBars");
+        statBars.style.display = "none";
+        showdownTable.style.display = "";
+    })
+    }catch(error){
+        console.error("2", error.message)
+    }
+</script>
+<script src="script.js"></script>
+<script>
+    try{
+    document.querySelectorAll('.daTables').forEach(element =>{
+            element.style.display = 'none';
+        })
+        const statBars = document.getElementById("statBars");
+        statBars.style.display = "none";
+    renderRankTable();
+    }catch(error){
+        console.error("1", error.message)
+    }
+</script>
