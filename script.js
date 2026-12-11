@@ -218,6 +218,9 @@ async function fetchData(pkmn) {
         winrate,
         baseStats
     );
+    const image = document.getElementById("sprite");
+    var url = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ix/champions/${data1.id}.webp`;
+    image.src = url;
     return pokemon;
     }catch(error){
         console.error("Bad everything", error.message)
