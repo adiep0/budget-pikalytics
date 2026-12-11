@@ -1,7 +1,7 @@
 async function handleFormSubmit(event) {
     event.preventDefault();
     var inputElement = document.getElementById("userInput");
-    var userInput = inputElement.value.toLowerCase();
+    var userInput = String(inputElement.value).toLowerCase();
     try {
         var data = await fetchData(userInput);
     } catch (error) {
