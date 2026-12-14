@@ -1,5 +1,3 @@
-var mainHeader = document.getElementById("mainHeader");
-mainHeader.textContent = "Budget Pikalytics";
 async function handleFormSubmit(event) {
     event.preventDefault();
     var inputElement = document.getElementById("userInput");
