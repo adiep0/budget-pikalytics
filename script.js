@@ -92,7 +92,14 @@ async function handleFormSubmit(event) {
     statBars.style.display = "";
     const rankTable = document.getElementById("rankTable");
     rankTable.style.display = "none";
-    
+    const megaTable = document.getElementById("megaRankTable");
+    megaTable.style.display = "none";
+    // Testing calcs for most used mega
+    // Theory: for every pokemon that in their top 10 items,
+    // one of those items's names includes the pokemon's name,
+    // do the following:
+    // xply the pokemon's usage by their usage of their mega stone
+    //for(var i = 0; i < )
 }
 async function fetchData(pkmn) {
     try{
@@ -227,14 +234,14 @@ async function fetchData(pkmn) {
     }
 }
 async function renderRankTable() {
-    try{
-    const tbody = document.querySelector("#rankTable tbody");
-    tbody.innerHTML = "";
     const response = await fetch("https://www.pikalytics.com/api/l/2026-05/gen9championsvgc2026regmd-1760");
     if (!response.ok) {
         throw new Error(`Showdown data errored.`);
     }
     const data = await response.json();
+    try{
+    const tbody = document.querySelector("#rankTable tbody");
+    tbody.innerHTML = "";
     var result = [];
     for(var i = 0; i < data.length; i++){
         if(data[i].ingameRank != undefined){
@@ -249,8 +256,60 @@ async function renderRankTable() {
         row.insertCell().textContent = "#" + item.ingame;
     })
     }catch(error){
-        console.error("help", error.message);
+        console.error("normalTables", error.message);
     }
+    const megaResponse = await fetch("https://pokeapi.co/api/v2/item-category/44");
+    if(!megaResponse.ok) {
+        throw new Error("Mega stone data errored")
+    }
+    const stones = await megaResponse.json();
+    var megaStones = [];
+    try{
+    for(var i = 0; i < stones.items.length; i++){
+        var monCut;
+        if(stones.items[i].name.slice(-2,-1)=="-"){
+            monCut = stones.items[i].name.slice(0,stones.items[i].name.length-7);
+        }else{
+            monCut = stones.items[i].name.slice(0,stones.items[i].name.length-5);
+        }
+        for(i1 = 0; i1 < data.length; i1++){
+            if(data[i1].name.toLowerCase().substring(0,monCut.length) == monCut && data[i1].name != "Meowstic-M"){
+                megaStones.push({stone: stones.items[i].name, name: data[i1].name})
+            }
+        }
+    }
+    var megaUsage = [];
+    for(var i = 0; i < megaStones.length; i++){
+        const data1 = await fetch(`https://championsbattledata.com/api/battle/doubles/${megaStones[i].name.toLowerCase()}`)
+        .then((response) => response.json())
+        var usage;
+        for(var i1 = 0; i1 < data.length; i1++){
+            if(data[i1].name == megaStones[i].name){
+                usage = Number(data[i1].percent);
+            }
+        }
+        //console.log(data1.rows)
+        for(var i1 = 0; i1 < data1.rows.length; i1++){
+            if(data1.rows[i1].name.toLowerCase().replace(" ", "-") == megaStones[i].stone){
+                var append = "";
+                if(megaStones[i].stone.slice(-2,-1) == "-"){
+                    append = " " + megaStones[i].stone.slice(-1).toUpperCase();
+                }
+                megaUsage.push({name: "Mega " + megaStones[i].name + append, usage: Math.round((data1.rows[i1].percentage_value/100)*(usage/100)*10000*100)/10000});
+            }
+        }
+    }
+    }catch(error){
+        console.error("Mega tables", error.message);
+    }
+    megaUsage.sort((x,y) => y.usage - x.usage);
+    const tbody = document.querySelector("#megaRankTable tbody");
+    tbody.innerHTML = "";
+    megaUsage.forEach(item =>{
+        const row = tbody.insertRow();
+        row.insertCell().textContent = item.name;
+        row.insertCell().textContent = String(item.usage)+"%";
+    })
 }
 function renderStatBars(statValues) {
     const statBars = document.getElementById("statBars");
