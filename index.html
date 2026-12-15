@@ -37,6 +37,11 @@
             width: max-content;
             white-space: nowrap;
         }
+        #megaRankTable {
+            border-collapse: collapse;
+            width: max-content;
+            white-space: nowrap;
+        }
         .stat-bars {
             width: 100%;
             max-width: 500px;
@@ -104,6 +109,10 @@
             transition: width 0.5s ease-in-out;
         }
         .bigDiv {
+            display: flex;
+            gap: 20px;
+        }
+        .homeTables {
             display: flex;
             gap: 20px;
         }
@@ -249,26 +258,39 @@
             <img id="sprite" src="" alt="Loading..." width="250px" height="250px">
         </div>
     </div>
-    <div id="overallRankings">
-        <table id="rankTable">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Usage</th>
-                    <th>Win Rate</th>
-                    <th>Ingame Rank</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
+    <div class="homeTables">
+        <div id="overallRankings">
+            <table id="rankTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Usage</th>
+                        <th>Win Rate</th>
+                        <th>Ingame Rank</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="megaRankings">
+            <table id="megaRankTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
     </div>
 </body>
-
 <script>
     try{
     const clearButton = document.getElementById("clearButton");
     const rankButton = document.getElementById("rankButton");
-    const showdownTable = document.getElementById('rankTable')
+    const showdownTable = document.getElementById('rankTable');
+    const megaTable = document.getElementById('megaRankTable');
     clearButton.addEventListener("click",() => {
         document.querySelectorAll('.daTables').forEach(element =>{
             element.style.display = 'none';
@@ -276,6 +298,7 @@
         const statBars = document.getElementById("statBars");
         statBars.style.display = "none";
         showdownTable.style.display = "none";
+        megaTable.style.display = "none"
     })
     rankButton.addEventListener("click",() => {
         document.querySelectorAll('.daTables').forEach(element =>{
@@ -284,6 +307,7 @@
         const statBars = document.getElementById("statBars");
         statBars.style.display = "none";
         showdownTable.style.display = "";
+        megaTable.style.display = "";
     })
     }catch(error){
         console.error("2", error.message)
