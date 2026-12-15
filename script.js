@@ -94,12 +94,6 @@ async function handleFormSubmit(event) {
     rankTable.style.display = "none";
     const megaTable = document.getElementById("megaRankTable");
     megaTable.style.display = "none";
-    // Testing calcs for most used mega
-    // Theory: for every pokemon that in their top 10 items,
-    // one of those items's names includes the pokemon's name,
-    // do the following:
-    // xply the pokemon's usage by their usage of their mega stone
-    //for(var i = 0; i < )
 }
 async function fetchData(pkmn) {
     try{
@@ -234,83 +228,127 @@ async function fetchData(pkmn) {
     }
 }
 async function renderRankTable() {
-    const response = await fetch("https://www.pikalytics.com/api/l/2026-05/gen9championsvgc2026regmd-1760");
-    if (!response.ok) {
-        throw new Error(`Showdown data errored.`);
-    }
-    const data = await response.json();
-    try{
+  const response = await fetch("https://www.pikalytics.com/api/l/2026-05/gen9championsvgc2026regmd-1760");
+  if (!response.ok) {
+    throw new Error("Showdown data errored.");
+  }
+  const data = await response.json();
+
+  try {
     const tbody = document.querySelector("#rankTable tbody");
     tbody.innerHTML = "";
-    var result = [];
-    for(var i = 0; i < data.length; i++){
-        if(data[i].ingameRank != undefined){
-            result.push({name: data[i].name, usage: data[i].percent, winRate: data[i].winPercent, ingame: data[i].ingameRank});
+    const result = [];
+    for (let i = 0; i < data.length; i++) {
+      if (data[i].ingameRank != undefined) {
+        result.push({
+          name: data[i].name,
+          usage: data[i].percent,
+          winRate: data[i].winPercent,
+          ingame: data[i].ingameRank,
+        });
+      }
+    }
+    result.forEach((item) => {
+      const row = tbody.insertRow();
+      row.insertCell().textContent = item.name;
+      row.insertCell().textContent = item.usage + "%";
+      row.insertCell().textContent = item.winRate + "%";
+      row.insertCell().textContent = "#" + item.ingame;
+    });
+  } catch (error) {
+    console.error("normalTables", error.message);
+  }
+
+  const megaResponse = await fetch("https://pokeapi.co/api/v2/item-category/44");
+  if (!megaResponse.ok) {
+    throw new Error("Mega stone data errored");
+  }
+  const stones = await megaResponse.json();
+  const megaUsage = [];
+
+  try {
+    // Group Mega Stones by unique Pokémon to avoid duplicate fetches/rows
+    const pokemonStonesMap = new Map();
+
+    for (let i = 0; i < stones.items.length; i++) {
+      const stoneName = stones.items[i].name;
+      const monCut =
+        stoneName.slice(-2, -1) === "-"
+          ? stoneName.slice(0, stoneName.length - 7)
+          : stoneName.slice(0, stoneName.length - 5);
+
+      for (let i1 = 0; i1 < data.length; i1++) {
+        if (
+          data[i1].name.toLowerCase().startsWith(monCut) &&
+          data[i1].name !== "Meowstic-M"
+        ) {
+          const pkmnName = data[i1].name;
+          if (!pokemonStonesMap.has(pkmnName)) {
+            pokemonStonesMap.set(pkmnName, []);
+          }
+          pokemonStonesMap.get(pkmnName).push(stoneName);
         }
+      }
     }
-    result.forEach(item =>{
-        const row = tbody.insertRow();
-        row.insertCell().textContent = item.name;
-        row.insertCell().textContent = item.usage + "%";
-        row.insertCell().textContent = item.winRate + "%";
-        row.insertCell().textContent = "#" + item.ingame;
-    })
-    }catch(error){
-        console.error("normalTables", error.message);
-    }
-    const megaResponse = await fetch("https://pokeapi.co/api/v2/item-category/44");
-    if(!megaResponse.ok) {
-        throw new Error("Mega stone data errored")
-    }
-    const stones = await megaResponse.json();
-    var megaStones = [];
-    try{
-    for(var i = 0; i < stones.items.length; i++){
-        var monCut;
-        if(stones.items[i].name.slice(-2,-1)=="-"){
-            monCut = stones.items[i].name.slice(0,stones.items[i].name.length-7);
-        }else{
-            monCut = stones.items[i].name.slice(0,stones.items[i].name.length-5);
-        }
-        for(i1 = 0; i1 < data.length; i1++){
-            if(data[i1].name.toLowerCase().substring(0,monCut.length) == monCut && data[i1].name != "Meowstic-M"){
-                megaStones.push({stone: stones.items[i].name, name: data[i1].name})
+
+    const entries = Array.from(pokemonStonesMap.entries());
+    const MAX_PARALLEL_REQUESTS = 5;
+
+    // Process requests in batches of 5
+    for (let i = 0; i < entries.length; i += MAX_PARALLEL_REQUESTS) {
+      const batch = entries.slice(i, i + MAX_PARALLEL_REQUESTS);
+
+      await Promise.all(
+        batch.map(async ([pkmnName, stonesForMon]) => {
+          try {
+            const res = await fetch(
+              `https://championsbattledata.com/api/battle/doubles/${pkmnName.toLowerCase()}`
+            );
+            if (!res.ok) return;
+            const json = await res.json();
+
+            const monData = data.find((d) => d.name === pkmnName);
+            const baseUsage = monData ? Number(monData.percent) : 0;
+
+            for (const row of json.rows) {
+              if (row.category !== "held_item") continue;
+              const formattedItem = row.name.toLowerCase().replace(/\s+/g, "-");
+
+              if (stonesForMon.includes(formattedItem)) {
+                const append =
+                  formattedItem.slice(-2, -1) === "-"
+                    ? " " + formattedItem.slice(-1).toUpperCase()
+                    : "";
+                const calculatedUsage =
+                  Math.round((row.percentage_value / 100) * (baseUsage / 100) * 1000000) / 10000;
+
+                megaUsage.push({
+                  name: "Mega " + pkmnName + append,
+                  usage: calculatedUsage,
+                });
+              }
             }
-        }
+          } catch (err) {
+            console.error(`Error fetching ${pkmnName}:`, err);
+          }
+        })
+      );
     }
-    var megaUsage = [];
-    for(var i = 0; i < megaStones.length; i++){
-        const data1 = await fetch(`https://championsbattledata.com/api/battle/doubles/${megaStones[i].name.toLowerCase()}`)
-        .then((response) => response.json())
-        var usage;
-        for(var i1 = 0; i1 < data.length; i1++){
-            if(data[i1].name == megaStones[i].name){
-                usage = Number(data[i1].percent);
-            }
-        }
-        //console.log(data1.rows)
-        for(var i1 = 0; i1 < data1.rows.length; i1++){
-            if(data1.rows[i1].name.toLowerCase().replace(" ", "-") == megaStones[i].stone){
-                var append = "";
-                if(megaStones[i].stone.slice(-2,-1) == "-"){
-                    append = " " + megaStones[i].stone.slice(-1).toUpperCase();
-                }
-                megaUsage.push({name: "Mega " + megaStones[i].name + append, usage: Math.round((data1.rows[i1].percentage_value/100)*(usage/100)*10000*100)/10000});
-            }
-        }
-    }
-    }catch(error){
-        console.error("Mega tables", error.message);
-    }
-    megaUsage.sort((x,y) => y.usage - x.usage);
-    const tbody = document.querySelector("#megaRankTable tbody");
-    tbody.innerHTML = "";
-    megaUsage.forEach(item =>{
-        const row = tbody.insertRow();
-        row.insertCell().textContent = item.name;
-        row.insertCell().textContent = String(item.usage)+"%";
-    })
+  } catch (error) {
+    console.error("Mega tables", error.message);
+  }
+
+  megaUsage.sort((x, y) => y.usage - x.usage);
+  const tbody = document.querySelector("#megaRankTable tbody");
+  tbody.innerHTML = "";
+  megaUsage.forEach((item) => {
+    const row = tbody.insertRow();
+    row.insertCell().textContent = item.name;
+    row.insertCell().textContent = item.usage + "%";
+  });
 }
+
+
 function renderStatBars(statValues) {
     const statBars = document.getElementById("statBars");
     const statNames = [
