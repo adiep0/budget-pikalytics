@@ -32,6 +32,22 @@
             width: max-content;
             white-space: nowrap;
         }
+        .imageContainer {
+            display: flex;
+            gap: 20px;
+        }
+        .search {
+            display: flex;
+            gap: 20px;
+        }
+        .actualTables1 {
+            display: flex;
+            gap: 20px;
+        }
+        .actualTables2 {
+            display: flex;
+            gap: 20px;
+        }
         #rankTable {
             border-collapse: collapse;
             width: max-content;
@@ -141,121 +157,146 @@
         </form>
     </div>
     <div class="bigDiv">
-        <div>
-            <div class="table-container" id="table-container">
-                <h2 id="nameHeader" class="daTables"></h2>
-                <header id="rankHeader" class="daTables"></header>
-                <header id="winrateHeader" class="daTables"></header>
-                <h2 id="abilitiesHeader" class="daTables">Abilities</h2>
-                <header id="abilities" class="daTables"></header>
-                <h2 id="statHeader" class="daTables">Base stats</h2>
-                <div id="statBars" class="stat-bars" aria-label="Pokémon base stats"></div>
-                <h2 id="moveHeader" class="daTables">Moves</h2>
-                <table id="moveTable" class="daTables">
-                    <thead><tr><!--Header row-->
-                        <th>Name</th>
-                        <th>Use %</th>
-                    </tr></thead>
-                    <tbody>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    </tbody>
-                </table>
-                <h2 id="itemHeader" class="daTables">Items</h2>
-                <table id="itemTable" class="daTables">
-                    <thead><tr><!--Header row-->
-                        <th>Name</th>
-                        <th>Use %</th>
-                    </tr></thead>
-                    <tbody>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    </tbody>
-                </table>
-                <h2 id="teammateHeader" class="daTables">Teammates</h2>
-                <table id="teammateTable" class="daTables">
-                    <thead><tr><!--Header row-->
-                        <th>Name</th>
-                        <th>Rank</th>
-                    </tr></thead>
-                    <tbody>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    <tr><td></td><td></td></tr>
-                    </tbody>
-                </table>
-                <h2 id="natureHeader" class="daTables">Natures</h2>
-                <table id="natureTable" class="daTables">
-                    <thead><tr><!--Header row-->
-                        <th>Nature</th>
-                        <th>Raise</th>
-                        <th>Lower</th>
-                        <th>Use %</th>
-                    </tr></thead>
-                    <tbody>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td></tr>
-                    </tbody>
-                </table>
-                <h2 id="evHeader" class="daTables">EV Spreads</h2>
-                <table id="evTable" class="daTables">
-                    <thead><tr><!--Header row-->
-                        <th>Use %</th>
-                        <th>Hp</th>
-                        <th>Atk</th>
-                        <th>Def</th>
-                        <th>Sp. Atk</th>
-                        <th>Sp. Def</th>
-                        <th>Spd</th>
-                    </tr></thead>
-                    <tbody>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                    </tbody>
-                </table>
+        <div class="search">
+            <div class="leftSearch">
+                    <div class="imageContainer">
+                        <div class="byTheImage">
+                            <h2 id="nameHeader" class="daTables"></h2>
+                            <header id="rankHeader" class="daTables"></header>
+                            <header id="winrateHeader" class="daTables"></header>
+                            <h2 id="abilitiesHeader" class="daTables">Abilities</h2>
+                            <header id="abilities" class="daTables"></header>
+                        </div>
+                        <div class="theImage">
+                            <div class="daTables">
+                                <img id="sprite" src="" alt="Loading..." width="225px" height="225px">
+                            </div>
+                        </div>
+                    </div>
+                    <h2 id="statHeader" class="daTables">Base stats</h2>
+                    <div id="statBars" class="stat-bars" aria-label="Pokémon base stats"></div>
+                
             </div>
-        </div>
-        <div class="daTables">
-            <img id="sprite" src="" alt="Loading..." width="250px" height="250px">
+            <div class="rightSearch">
+                <div class="table-container" id="table-container">
+                    <div class="actualTables1">
+                        <div class="moves">
+                            <h2 id="moveHeader" class="daTables">Moves</h2>
+                            <table id="moveTable" class="daTables">
+                                <thead><tr><!--Header row-->
+                                    <th>Name</th>
+                                    <th>Use %</th>
+                                </tr></thead>
+                                <tbody>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="items">
+                            <h2 id="itemHeader" class="daTables">Items</h2>
+                            <table id="itemTable" class="daTables">
+                                <thead><tr><!--Header row-->
+                                    <th>Name</th>
+                                    <th>Use %</th>
+                                </tr></thead>
+                                <tbody>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="teammates">
+                            <h2 id="teammateHeader" class="daTables">Teammates</h2>
+                            <table id="teammateTable" class="daTables">
+                                <thead><tr><!--Header row-->
+                                    <th>Name</th>
+                                    <th>Rank</th>
+                                </tr></thead>
+                                <tbody>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                <tr><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="actualTables2">
+                        <div class="natures">
+                            <h2 id="natureHeader" class="daTables">Natures</h2>
+                            <table id="natureTable" class="daTables">
+                                <thead><tr><!--Header row-->
+                                    <th>Nature</th>
+                                    <th>Raise</th>
+                                    <th>Lower</th>
+                                    <th>Use %</th>
+                                </tr></thead>
+                                <tbody>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="evs">
+                            <h2 id="evHeader" class="daTables">EV Spreads</h2>
+                            <table id="evTable" class="daTables">
+                                <thead><tr><!--Header row-->
+                                    <th>Use %</th>
+                                    <th>Hp</th>
+                                    <th>Atk</th>
+                                    <th>Def</th>
+                                    <th>Sp. Atk</th>
+                                    <th>Sp. Def</th>
+                                    <th>Spd</th>
+                                </tr></thead>
+                                <tbody>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <div class="homeTables">
